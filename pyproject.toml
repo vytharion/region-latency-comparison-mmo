@@ -1,0 +1,29 @@
+[project]
+name = "region-latency-comparison-mmo"
+version = "0.1.0"
+description = "Measure MMO login-gateway latency across proxy egress regions"
+requires-python = ">=3.11"
+dependencies = [
+    "python-socks[asyncio]>=2.5.0",
+    "python-dotenv>=1.0.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.23",
+]
+
+[project.scripts]
+region-latency = "latency_probe.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/latency_probe"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
