@@ -42,9 +42,22 @@ You should see a small table on stdout with one row per region and columns for `
 
 ## Commit walkthrough
 
-Step through the lessons chronologically. Each commit leaves the tree in a runnable state — `uv run pytest -q` works at every commit.
+Step through the lessons chronologically. Each commit leaves the tree in a runnable state — `uv run pytest -q` works at every commit past Lesson 1.
 
-<!-- Filled in after Phase 2 lands — see the article for the current list. -->
+| Step | Commit | Description |
+|---|---|---|
+| 0 | [`5380efe`](https://github.com/vytharion/region-latency-comparison-mmo/commit/5380efe) | Project scaffold: README, `.gitignore`, `.env.example`, `pyproject.toml`. |
+| 1 | [`269bd3c`](https://github.com/vytharion/region-latency-comparison-mmo/commit/269bd3c) | `probe.py` — one timed SOCKS5 CONNECT + monkey-patched proxy tests. |
+| 2 | [`dd76a4d`](https://github.com/vytharion/region-latency-comparison-mmo/commit/dd76a4d) | `aggregate.py` — p50 / p95 grouped by (region, target) + markdown table renderer. |
+| 3 | [`f519f88`](https://github.com/vytharion/region-latency-comparison-mmo/commit/f519f88) | `config.py` — env parser, typed `Region` / `Target`, secret-free summary. |
+| 4 | [`2e1362f`](https://github.com/vytharion/region-latency-comparison-mmo/commit/2e1362f) | `cli.py` — async fan-out runner, stdout markdown table, optional JSON dump. |
+
+To replay a specific step:
+```bash
+git checkout 269bd3c
+uv sync --extra dev
+uv run pytest -q
+```
 
 ## Repo layout
 
